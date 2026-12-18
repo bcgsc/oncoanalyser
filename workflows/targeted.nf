@@ -526,6 +526,7 @@ workflow TARGETED {
             params.sequencing_platform,
             true,  // enable_germline
             true,  // targeted_mode
+            false,
         )
 
         ch_sage_append_somatic_out = ch_sage_append_somatic_out.mix(SAGE_APPEND.out.somatic_dir)

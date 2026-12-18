@@ -23,6 +23,7 @@ workflow SAGE_APPEND {
     sequencing_platform // string:  [mandatory] sequencing platform
     enable_germline     // boolean: [mandatory] Enable germline
     targeted_mode       // boolean: [mandatory] Set targeted mode
+    realign_bam
 
     main:
     //
@@ -51,8 +52,8 @@ workflow SAGE_APPEND {
                 tumor_aln,
                 tumor_idx,
                 redux_tsvs_tumor,
-                Utils.selectCurrentOrExisting(tumor_rna_aln, meta, Constants.INPUT.ALN_RNA_TUMOR),
-                Utils.selectCurrentOrExisting(tumor_rna_idx, meta, Constants.INPUT.IDX_RNA_TUMOR),
+                Utils.selectRealignedOrExisting(tumor_rna_aln, meta, Constants.INPUT.ALN_RNA_TUMOR, realign_bam),
+                Utils.selectRealignedOrExisting(tumor_rna_idx, meta, Constants.INPUT.IDX_RNA_TUMOR, realign_bam),
             ]
 
         }

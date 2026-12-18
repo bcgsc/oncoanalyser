@@ -232,6 +232,7 @@ workflow PURITY_ESTIMATE {
             params.sequencing_platform,
             false,  // enable_germline
             targeted_mode,
+            false,
         )
 
         ch_sage_somatic_append_out = ch_sage_somatic_append_out.mix(SAGE_APPEND.out.somatic_dir)

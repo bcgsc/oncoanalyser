@@ -560,6 +560,7 @@ workflow WGTS {
             params.sequencing_platform,
             run_config.stages.orange,  // enable_germline [run for ORANGE but not Neo]
             false,  // targeted_mode
+            params.realign_bam,
         )
 
         ch_sage_append_somatic_out = ch_sage_append_somatic_out.mix(SAGE_APPEND.out.somatic_dir)
