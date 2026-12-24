@@ -23,7 +23,7 @@ workflow SAGE_APPEND {
     sequencing_platform // string:  [mandatory] sequencing platform
     enable_germline     // boolean: [mandatory] Enable germline
     targeted_mode       // boolean: [mandatory] Set targeted mode
-    realign_bam
+    realign_bam         // boolean: [mandatory] Use realigned RNA BAM
 
     main:
     //
