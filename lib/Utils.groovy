@@ -505,25 +505,25 @@ class Utils {
 
              // Require library_id for alignments that are to be realigned
              if (params.containsKey('realign_bam') && params.realign_bam) {
- 
+
                  def realign_sample_keys = [
                      [Constants.SampleType.TUMOR, Constants.SequenceType.DNA],
                      [Constants.SampleType.TUMOR, Constants.SequenceType.RNA],
                      [Constants.SampleType.NORMAL, Constants.SequenceType.DNA],
                      [Constants.SampleType.DONOR, Constants.SequenceType.DNA],
                  ]
- 
+
                  realign_sample_keys.each { key ->
- 
+
                      if (! meta.containsKey(key)) {
                          return
                      }
- 
+
                      // Only plain alignments are realigned; REDUX inputs and FASTQs are unaffected
                      if (! meta[key].containsKey(Constants.FileType.ALN)) {
                          return
                      }
- 
+
                      if (! meta[key].library_id) {
                          def (sample_type, sequence_type) = key
                          log.error "missing 'library_id' info field for ${meta.group_id} ${sample_type}/${sequence_type}\n\n" +
@@ -983,7 +983,7 @@ class Utils {
             return val
         }
     }
-    
+
     public static selectRealignedOrExisting(val, meta, key, realign_bam) {
     // When realigning, an alignment given in the samplesheet is the source of reads rather than a
     // downstream input to be reused, so the pipeline-produced (realigned, then REDUX-processed) path
