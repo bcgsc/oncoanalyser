@@ -188,7 +188,7 @@
                     "description": "When positive, parallelise read alignment across multiple jobs by splitting fastq files into multiple fastq files with no more than max_fastq_records records.",
                     "fa_icon": "fas fa-cog"
                 },
-		"realign_bam": {
+                "realign_bam": {
                     "type": "boolean",
                     "description": "Realign reads from existing BAM/CRAM inputs rather than using them directly. Only supported in wgts mode.",
                     "default": false,

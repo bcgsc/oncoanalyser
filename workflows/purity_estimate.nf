@@ -140,6 +140,7 @@ workflow PURITY_ESTIMATE {
             targeted_mode,
             params.redux_umi_enabled,
             params.redux_umi_duplex_delim,
+            false,  // realign_bam
         )
 
         ch_redux_tumor_out = ch_redux_tumor_out.mix(REDUX_PROCESSING.out.tumor_dir)
@@ -232,6 +233,7 @@ workflow PURITY_ESTIMATE {
             params.sequencing_platform,
             false,  // enable_germline
             targeted_mode,
+            false,  // realign_bam
         )
 
         ch_sage_somatic_append_out = ch_sage_somatic_append_out.mix(SAGE_APPEND.out.somatic_dir)

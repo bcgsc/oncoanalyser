@@ -18,9 +18,9 @@ input:
         Groovy Map containing sample information
         e.g. [id: 'sample_id']
   - bam_input:
-        type: file
-        description: Input BAM or CRAM to be realigned.
-        pattern: "*.{bam,cram}"
+      type: file
+      description: Input BAM or CRAM to be realigned.
+      pattern: "*.{bam,cram}"
   - genome_star_index:
       type: directory
       description: STAR index directory
